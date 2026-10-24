@@ -29,5 +29,8 @@
     nodejs
     go
     ripgrep
+    repomix
+    ghdl
+    vhdl-ls
   ];
 }
