@@ -3,4 +3,6 @@
 
 {
   imports = [ ./default.nix ];
+
+  my.nixpkgsDev.enable = true;
 }

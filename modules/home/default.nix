@@ -11,5 +11,6 @@
     ./features/vscode.nix
     ./features/apps.nix
     ./features/game-launchers.nix
+    ./features/nixpkgs-dev.nix
   ];
 }

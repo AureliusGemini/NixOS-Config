@@ -23,4 +23,6 @@
       };
     };
   };
+
+  my.nixpkgsDev.enable = false;
 }
