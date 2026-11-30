@@ -16,7 +16,7 @@ names, so if you ever rename a host, update the scripts too.
 ## Which one do I need?
 
 | Situation | Script | Run on |
-|---|---|---|
+| --- | --- | --- |
 | I edited the config on **github.com** and want it on this machine | `pull-config.sh` | desktop or laptop |
 | I edited in **VS Code** and want to apply + commit | `update.sh` | desktop or laptop |
 | I'm on **campus Wi-Fi** and want to download everything for the desktop | `export-cache.sh` | laptop (WSL) |
@@ -40,12 +40,14 @@ pull-config.sh test         # choose rebuild mode: switch (default) | test | boo
 - It rebuilds the host that matches this machine's hostname.
 - It runs the config you just pulled as root, so glance at the commit list it prints.
 
-## update.sh — rebuild after editing locally (and commit)
+## update.sh — rebuild after editing locally (commit & push)
 
 ```bash
-update.sh [MODE] [HOST] [UPGRADE]
-update.sh                      # switch, auto-detect host, no upgrade
-update.sh switch auto true     # also run `nix flake update` first
+update.sh [OPTIONS] [MODE] [HOST] [UPGRADE]
+update.sh                      # switch, auto-detect host, commit & push
+update.sh -p                   # pull from GitHub first, then rebuild, commit & push
+update.sh -u                   # run `nix flake update` first, then rebuild, commit & push
+update.sh --no-push            # rebuild and commit locally without pushing (offline)
 update.sh test                 # try the config without making it the boot default
 update.sh build nixos          # only build the desktop config (no activation)
 ```
@@ -54,9 +56,7 @@ update.sh build nixos          # only build the desktop config (no activation)
 - `HOST`: `nixos` | `nixos-wsl` | `auto` (auto = WSL → `nixos-wsl`, otherwise `nixos`)
 - `UPGRADE`: `true` runs `nix flake update` before building (default `false`)
 
-What it does, in order: stash local changes → `git pull --rebase` → restore changes →
-(optional) `nix flake update` → rebuild → **only if the rebuild succeeded**, asks for a
-commit message and commits. It does **not** push; run `git push` yourself.
+What it does, in order: (optional `-p`) stash & `git pull --rebase` → (optional `-u`) `nix flake update` → rebuild with `nh` → **only if the rebuild succeeded**, asks for a commit message, commits, and pushes to GitHub (unless `--no-push` is passed).
 
 ## export-cache.sh — campus: download and save the desktop's closure
 
@@ -103,10 +103,12 @@ Arguments: `MODE` (`switch` | `test` | `boot`), optional `LOCAL_CACHE` folder. R
 **Edited in VS Code** → `update.sh`, then `git push`
 
 **Campus day (laptop):**
+
 1. `update.sh switch nixos-wsl true` (optional: bump versions + update the laptop)
 2. `export-cache.sh /mnt/d/nix-cache`
 
 **Home, no Wi-Fi:**
+
 1. Laptop ↔ desktop by Ethernet cable
 2. Laptop: `sync-desktop.sh`
 3. Desktop: `apply-offline.sh`
@@ -127,7 +129,7 @@ Arguments: `MODE` (`switch` | `test` | `boot`), optional `LOCAL_CACHE` folder. R
 ## Indonesian → English cheat sheet (for the leftover Indonesian in some scripts)
 
 | Indonesian | English |
-|---|---|
+| --- | --- |
 | Peringatan | Warning |
 | PENTING | IMPORTANT |
 | PERBAIKAN | FIX |
