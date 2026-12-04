@@ -28,6 +28,7 @@
     python3
     nodejs
     go
+    rustc
     ripgrep
 
     repomix
@@ -35,8 +36,7 @@
     ghdl        # VHDL compiler & simulator (supports VHDL-93/2008)
     vhdl-ls     # rust_hdl language server (autocomplete, go-to-def, diagnostics)
     gtkwave     # GUI waveform viewer (runs via WSLg) to inspect .ghw / .vcd testbench dumps
-    yosys       # Open-source RTL synthesis (checks if your VHDL is synthesizable & generates netlists)
-    ghdl-yosys-plugin # Bridges GHDL into Yosys so Yosys can read VHDL directly
+    (yosys.withPlugins [ yosys-ghdl ])
     nvc         # Fast modern VHDL-2008/2019 simulator (great alternative if GHDL hits edge cases)
     gnumake     # Automate `ghdl -a`, `ghdl -e`, `ghdl -r`, and `gtkwave` runs with a Makefile
   ];
