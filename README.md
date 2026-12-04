@@ -168,7 +168,7 @@ Features are toggles: a module under `modules/` does nothing until a host sets
 │       ├── features/             # obs vscode apps game-launchers kate
 │       ├── desktop.nix           # toggles for the desktop
 │       └── wsl.nix               # toggles for the laptop
-├── pkgs/                         # kate-discord-rpc, obs-aitum-vertical (overlay)
+├── pkgs/                         # kate-discord-rpc (overlay)
 ├── scripts/                      # see scripts/README.md
 └── docs/HOMELAB.md               # one-time homelab/Podman/AdGuard setup
 ```

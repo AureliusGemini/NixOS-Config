@@ -91,7 +91,6 @@
       # Custom packages, available as pkgs.<name> on every host.
       overlays.default = final: _prev: {
         kate-discord-rpc = final.callPackage ./pkgs/kate-discord-rpc.nix { };
-        obs-aitum-vertical = final.callPackage ./pkgs/obs-aitum-vertical.nix { };
       };
 
       # Lets you test them alone: nix build .#kate-discord-rpc
@@ -100,7 +99,7 @@
           withOverlay = pkgs.extend self.overlays.default;
         in
         {
-          inherit (withOverlay) kate-discord-rpc obs-aitum-vertical;
+          inherit (withOverlay) kate-discord-rpc;
         };
 
       formatter.${system} = pkgs.nixfmt;
