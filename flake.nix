@@ -88,20 +88,6 @@
         };
       };
 
-      # Custom packages, available as pkgs.<name> on every host.
-      overlays.default = final: _prev: {
-        kate-discord-rpc = final.callPackage ./pkgs/kate-discord-rpc.nix { };
-      };
-
-      # Lets you test them alone: nix build .#kate-discord-rpc
-      packages.${system} =
-        let
-          withOverlay = pkgs.extend self.overlays.default;
-        in
-        {
-          inherit (withOverlay) kate-discord-rpc;
-        };
-
       formatter.${system} = pkgs.nixfmt;
     };
 }

@@ -11,7 +11,9 @@
 
   my.programs.kate = {
     enable = true;
-    plugins = [ pkgs.kate-discord-rpc ]; # now from upstream nixpkgs
+    plugins = [
+      # pkgs.kate-discord-rpc # uncomment after nix flake update includes PR #596027
+    ];
     settings = {
       "General" = {
         "Animate Bracket Matching" = true;

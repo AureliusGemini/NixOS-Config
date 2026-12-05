@@ -1,5 +1,5 @@
-# Nix daemon settings, overlays, garbage collection (via nh).
-{ inputs, user, ... }:
+# Nix daemon settings, garbage collection (via nh).
+{ user, ... }:
 
 {
   nix.settings = {
@@ -20,7 +20,6 @@
   nix.optimise.automatic = true;
 
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.overlays = [ inputs.self.overlays.default ];
 
   # `nh os switch` / `nh clean all`. Its weekly clean takes the place of
   # nix.gc, so do NOT also enable nix.gc.automatic.
