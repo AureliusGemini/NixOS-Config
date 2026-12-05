@@ -131,8 +131,8 @@ sudo nixos-rebuild switch --flake .#nixos --option extra-substituters "file:///m
              +--------+-------+
                       |
         +---------------------------+
-        | AMD Desktop (NixOS)       |
-        | local cache consumer      |
+        |    AMD Desktop (NixOS)    |
+        |   local cache  consumer   |
         +---------------------------+
 
 Phone USB tethering can attach to either machine for light git/metadata traffic.
