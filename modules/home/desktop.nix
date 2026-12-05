@@ -11,7 +11,7 @@
 
   my.programs.kate = {
     enable = true;
-    plugins = [ pkgs.kate-discord-rpc ]; # from the overlay in flake.nix
+    plugins = [ pkgs.kate-discord-rpc ]; # now from upstream nixpkgs
     settings = {
       "General" = {
         "Animate Bracket Matching" = true;
