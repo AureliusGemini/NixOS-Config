@@ -25,7 +25,6 @@
   # Global toolchains. (Idea for later: move these into per-project devShells.)
   environment.systemPackages = with pkgs; [
     gcc
-    python3
     nodejs
     go
     rustc
@@ -33,11 +32,14 @@
 
     repomix
 
-    ghdl        # VHDL compiler & simulator (supports VHDL-93/2008)
-    vhdl-ls     # rust_hdl language server (autocomplete, go-to-def, diagnostics)
+    python3
+    micromamba    # lightweight conda replacement
+
+    ghdl          # VHDL compiler & simulator (supports VHDL-93/2008)
+    vhdl-ls      # rust_hdl language server (autocomplete, go-to-def, diagnostics)
     gtkwave     # GUI waveform viewer (runs via WSLg) to inspect .ghw / .vcd testbench dumps
     (yosys.withPlugins [ yosys-ghdl ])
-    nvc         # Fast modern VHDL-2008/2019 simulator (great alternative if GHDL hits edge cases)
-    gnumake     # Automate `ghdl -a`, `ghdl -e`, `ghdl -r`, and `gtkwave` runs with a Makefile
+    nvc          # Fast modern VHDL-2008/2019 simulator (great alternative if GHDL hits edge cases)
+    gnumake       # Automate `ghdl -a`, `ghdl -e`, `ghdl -r`, and `gtkwave` runs with a Makefile
   ];
 }
