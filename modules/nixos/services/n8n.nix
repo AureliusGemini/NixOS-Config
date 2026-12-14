@@ -12,7 +12,7 @@ in
 
     # TODO: pin the image to a version tag instead of :latest.
     virtualisation.oci-containers.containers.n8n = {
-      image = "docker.io/n8nio/n8n:latest";
+      image = "docker.n8n.io/n8nio/n8n:latest";
       autoStart = true;
       ports = [ "127.0.0.1:5678:5678" ];
       volumes = [ "n8n-data:/home/node/.n8n" ];
