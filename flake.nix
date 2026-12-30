@@ -46,7 +46,9 @@
         };
         # Public SSH keys allowed to log in as this user, e.g.
         #   sshKeys = [ "ssh-ed25519 AAAA... aurelius@laptop" ];
-        sshKeys = [ ];
+        sshKeys = [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAA50ioAIDVzT0UlbTwm5Rw/Ccjpfe6mXdkT9lZaWOpU nixos-wsl"
+        ];
       };
 
       mkHost =
