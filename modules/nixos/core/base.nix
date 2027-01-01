@@ -3,8 +3,13 @@
 
 {
   programs.git.enable = true;
-  programs.nix-ld.enable = true;
-
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      zlib
+    ];
+  };
   environment.systemPackages = with pkgs; [
     vim
     wget

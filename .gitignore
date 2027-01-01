@@ -3,4 +3,5 @@ result-*
 .direnv
 .cache/
 
-repomix-output.xml
+repomix*
+*.xml

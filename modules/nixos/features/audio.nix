@@ -1,5 +1,10 @@
 # my.audio.enable: PipeWire stack + patchbay tools.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.my.audio;
@@ -16,7 +21,7 @@ in
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
+      # jack.enable = true;
       wireplumber.enable = true;
     };
 

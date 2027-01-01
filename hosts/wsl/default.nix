@@ -1,7 +1,13 @@
 # WSL2 laptop host (ThinkPad X380).
 # This file only holds WSL settings and feature toggles. Shared modules live in
 # modules/nixos/ (the containers are in modules/nixos/services/).
-{ config, lib, pkgs, user, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  user,
+  ...
+}:
 
 {
   system.stateVersion = "26.05";
@@ -37,6 +43,10 @@
       after = [ "user@1000.service" ];
       wants = [ "user@1000.service" ];
     };
+    podman-fgc = lib.mkIf config.my.fgc.enable {
+      after = [ "user@1000.service" ];
+      wants = [ "user@1000.service" ];
+    };
   };
 
   # Global toolchains. (Idea for later: move these into per-project devShells.)
@@ -47,16 +57,15 @@
     rustc
     ripgrep
 
-    repomix
-
     python3
-    micromamba    # lightweight conda replacement
+    micromamba # lightweight conda replacement
+    uv # Fast Python package & virtual environment manager
 
-    ghdl          # VHDL compiler & simulator (supports VHDL-93/2008)
-    vhdl-ls       # rust_hdl language server (autocomplete, go-to-def, diagnostics)
-    gtkwave       # GUI waveform viewer (runs via WSLg) to inspect .ghw / .vcd testbench dumps
+    ghdl # VHDL compiler & simulator (supports VHDL-93/2008)
+    vhdl-ls # rust_hdl language server (autocomplete, go-to-def, diagnostics)
+    gtkwave # GUI waveform viewer (runs via WSLg) to inspect .ghw / .vcd testbench dumps
     (yosys.withPlugins [ yosys-ghdl ])
-    nvc          # Fast modern VHDL-2008/2019 simulator (great alternative if GHDL hits edge cases)
-    gnumake       # Automate `ghdl -a`, `ghdl -e`, `ghdl -r`, and `gtkwave` runs with a Makefile
+    nvc # Fast modern VHDL-2008/2019 simulator (great alternative if GHDL hits edge cases)
+    gnumake # Automate `ghdl -a`, `ghdl -e`, `ghdl -r`, and `gtkwave` runs with a Makefile
   ];
 }

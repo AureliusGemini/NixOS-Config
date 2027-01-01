@@ -1,5 +1,11 @@
 # my.gaming.enable: Steam, Gamescope, GameMode, Wine tooling.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  user,
+  ...
+}:
 
 let
   cfg = config.my.gaming;
@@ -9,6 +15,7 @@ in
 
   config = lib.mkIf cfg.enable {
     programs.gamemode.enable = true;
+    users.users.${user.name}.extraGroups = [ "gamemode" ];
 
     programs.steam = {
       enable = true;

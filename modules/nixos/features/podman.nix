@@ -3,7 +3,12 @@
 # my.podman.graphRoot: where images/layers live. Leave null to use the default
 # (/var/lib/containers/storage). The desktop points it at /mnt/homelab.
 # Changing it does NOT migrate existing images; re-pull them (see docs/HOMELAB.md).
-{ config, lib, user, ... }:
+{
+  config,
+  lib,
+  user,
+  ...
+}:
 
 let
   cfg = config.my.podman;
@@ -43,7 +48,7 @@ in
     };
 
     # If the NixOS defaults clash with these, wrap the values in lib.mkForce.
-    virtualisation.containers.storage.settings.storage = lib.mkIf (cfg.graphRoot != null) {
+    virtualisation.containers.storage.rootless.settings.storage = lib.mkIf (cfg.graphRoot != null) {
       driver = "overlay";
       graphroot = cfg.graphRoot;
       runroot = "/run/containers/storage";

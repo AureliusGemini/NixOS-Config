@@ -12,5 +12,6 @@
     typescript-language-server # JS/TS LSP
     dart # Dart/Flutter LSP
     omnisharp-roslyn # C# (.NET / Unity)
+    repomix
   ];
 }
