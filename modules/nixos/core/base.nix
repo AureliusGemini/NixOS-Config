@@ -14,5 +14,9 @@
     vim
     wget
     curl
+    hunspell
+    hunspellDicts.en_US
+    hunspellDicts.id_ID
   ];
+
 }

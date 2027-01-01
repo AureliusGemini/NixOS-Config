@@ -1,7 +1,28 @@
+# Nix build outputs & dev shells
 result
 result-*
-.direnv
+.direnv/
 .cache/
 
-repomix*
+# Repomix outputs (ignore packed XMLs, but keep the script!)
 *.xml
+repomix-output.*
+!scripts/repomix.sh
+
+# Secrets & keys (safety net for agenix / sops-nix)
+*.key
+*.pem
+*.age.key
+.env
+.env.*
+!.env.example
+# Uncomment if you don't want encrypted blobs tracked either (usually you DO track *.age and encrypted sops files):
+# secrets/*.yaml
+
+# Editor / OS clutter
+.vscode/
+*.swp
+*~
+*.backup
+.DS_Store
+Thumbs.db
