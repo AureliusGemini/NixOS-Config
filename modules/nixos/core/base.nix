@@ -19,4 +19,8 @@
     hunspellDicts.id_ID
   ];
 
+  environment.sessionVariables = {
+    DICPATH = "/run/current-system/sw/share/hunspell";
+  };
+
 }
