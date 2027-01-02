@@ -143,6 +143,7 @@ Phone USB tethering can attach to either machine for light git/metadata traffic.
 ## Key Features & Stack
 
 - **Declarative package management:** Nix Flakes + Home Manager
+- **Binary cache routing:** `ncro` (Nix Cache Route Optimizer) on `127.0.0.1:8080`
 - **Desktop gaming stack:** Steam, Lutris, Heroic, Gamescope, GameMode, MangoHud
 - **Streaming/recording:** OBS with VA-API + Aitum plugins
 - **Development:** VS Code (`nixd`, formatter), Kate with Discord RPC, `nix-ld`, `repomix`
@@ -174,7 +175,7 @@ Features are toggles: a module under `modules/` does nothing until a host sets
 │   │   ├── default.nix           # imports everything below
 │   │   ├── core/                 # always on: nix, user, locale, base
 │   │   ├── features/             # audio bluetooth plasma gaming amd-gpu flatpak waydroid podman
-│   │   └── services/             # asf n8n fgc adguard
+│   │   └── services/             # asf n8n fgc adguard ncro
 │   └── home/
 │       ├── default.nix           # imports everything below
 │       ├── common/               # git (+gh), dev-tools, lazygit

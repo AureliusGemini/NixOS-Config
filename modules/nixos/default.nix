@@ -22,5 +22,6 @@
     ./services/n8n.nix
     ./services/fgc.nix
     ./services/adguard.nix
+    ./services/ncro.nix
   ];
 }

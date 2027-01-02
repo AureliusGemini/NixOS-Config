@@ -22,6 +22,11 @@
     };
 
     nix-flatpak.url = "github:gmodena/nix-flatpak";
+
+    ncro = {
+      url = "github:manic-systems/ncro";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

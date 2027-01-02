@@ -24,6 +24,7 @@
   my.waydroid.enable = true;
 
   # ---- Services (see modules/nixos/services) ----
+  my.ncro.enable = true;
   # my.adguard.enable = true;   # off for now; see docs/HOMELAB.md first
   my.asf.enable = true;
   my.fgc.enable = true;
