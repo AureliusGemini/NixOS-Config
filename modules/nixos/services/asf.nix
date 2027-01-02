@@ -1,8 +1,19 @@
 # my.asf.enable: ArchiSteamFarm container (web UI on localhost:1242).
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.my.asf;
+
+  freePackages = pkgs.fetchzip {
+    url = "https://github.com/Citrinate/FreePackages/releases/latest/download/FreePackages.zip";
+    hash = "sha256-TQ7hDbwzNbTxMi/wx5iOg4+otbybyzPLD0zRxbAKixI=";
+    stripRoot = false;
+  };
 in
 {
   options.my.asf.enable = lib.mkEnableOption "ArchiSteamFarm container";
@@ -10,18 +21,18 @@ in
   config = lib.mkIf cfg.enable {
     my.podman.enable = lib.mkDefault true;
 
-    # TODO: pin the image to a version tag instead of :latest.
     virtualisation.oci-containers.containers.asf = {
       image = "ghcr.io/justarchinet/archisteamfarm:latest";
       autoStart = true;
-      # Bound to 127.0.0.1 so it is NOT reachable from campus Wi-Fi / LAN.
-      ports = [ "127.0.0.1:1242:1242" ];
-      volumes = [ "asf-config:/app/config" ];
+      ports = [ "127.0.0.1:1242:1242" ]; # localhost only
       environment = {
-        # Must listen on 0.0.0.0 *inside* the container for the port mapping
-        # to work; exposure is limited by the 127.0.0.1 host binding above.
-        ASF_IPC_IPCADDRESSES = "http://0.0.0.0:1242";
+        TZ = "Asia/Jakarta";
       };
+      volumes = [
+        "/mnt/homelab/appdata/asf:/app/config"
+        "/mnt/homelab/appdata/asf/plugins:/app/plugins"
+        "${freePackages}:/app/plugins/FreePackages:ro"
+      ];
     };
   };
 }

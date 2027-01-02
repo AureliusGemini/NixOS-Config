@@ -48,7 +48,7 @@ in
     };
 
     # If the NixOS defaults clash with these, wrap the values in lib.mkForce.
-    virtualisation.containers.storage.rootless.settings.storage = lib.mkIf (cfg.graphRoot != null) {
+    virtualisation.containers.storage.rootful.settings.storage = lib.mkIf (cfg.graphRoot != null) {
       driver = "overlay";
       graphroot = cfg.graphRoot;
       runroot = "/run/containers/storage";

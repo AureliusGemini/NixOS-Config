@@ -1,5 +1,4 @@
 # Root SSD (Btrfs) options, bcache pool at /mnt/storage, swap, trim/scrub.
-# (subvol= options live in hardware-configuration.nix; the homelab HDD is in homelab.nix.)
 { lib, ... }:
 
 {
@@ -11,7 +10,6 @@
       ];
     })
     // {
-      # bcache-backed game/media pool (480GB SSD cache + 1TB HDD)
       "/mnt/storage" = {
         device = "/dev/disk/by-uuid/5a1c9e0a-cafd-4f46-a596-f33e7abd9387";
         fsType = "btrfs";
@@ -23,6 +21,11 @@
         ];
       };
     };
+
+  # Hide the eject button for bcache0 in Dolphin / udisks2.
+  services.udev.extraRules = ''
+    ENV{ID_FS_UUID}=="5a1c9e0a-cafd-4f46-a596-f33e7abd9387", ENV{UDISKS_SYSTEM}="1", ENV{UDISKS_IGNORE}="1"
+  '';
 
   services.fstrim.enable = true;
   services.btrfs.autoScrub.enable = true;

@@ -22,6 +22,7 @@ names, so if you ever rename a host, update the scripts too.
 | I'm on **campus Wi-Fi** and want to download everything for the desktop | `export-cache.sh` | laptop (WSL) |
 | I'm **home, laptop and desktop connected by cable** | `sync-desktop.sh` | laptop (WSL) |
 | Desktop must rebuild **without internet** | `apply-offline.sh` | desktop |
+| I want to pack the repo into an XML file for review | `repomix.sh` | desktop or laptop |
 
 ---
 
@@ -93,6 +94,17 @@ apply-offline.sh test /mnt/usb-cache   # test mode, with a local cache folder
 
 Arguments: `MODE` (`switch` | `test` | `boot`), optional `LOCAL_CACHE` folder. Rebuilds
 `.#nixos` (**desktop only**) with downloads disabled.
+
+## repomix.sh — pack the config into a timestamped XML file
+
+```bash
+repomix.sh                     # outputs desktop-YYYYMMDD-HHMMSS.xml or wsl-YYYYMMDD-HHMMSS.xml
+repomix.sh custom-name.xml     # custom output filename
+```
+
+- Auto-maps hostnames: `nixos` → `desktop`, `nixos-wsl` → `wsl` (falls back to `hostname` or WSL detection).
+- Ignores `*.lock`, `result`, `result-*`, `repomix*`, and `*.xml`.
+- Uses `repomix` from `PATH` if installed, or falls back to `nix run nixpkgs#repomix`.
 
 ---
 

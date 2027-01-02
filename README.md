@@ -145,7 +145,8 @@ Phone USB tethering can attach to either machine for light git/metadata traffic.
 - **Declarative package management:** Nix Flakes + Home Manager
 - **Desktop gaming stack:** Steam, Lutris, Heroic, Gamescope, GameMode, MangoHud
 - **Streaming/recording:** OBS with VA-API + Aitum plugins
-- **Development:** VS Code (`nixd`, formatter), Kate with Discord RPC, `nix-ld`
+- **Development:** VS Code (`nixd`, formatter), Kate with Discord RPC, `nix-ld`, `repomix`
+- **Locale & spell check:** `Asia/Jakarta`, `en_US.UTF-8` UI with `id_ID.UTF-8` regional formats, `hunspell` (`en_US` + `id_ID`) with `DICPATH`
 - **Flatpaks:** Declarative via `nix-flatpak`
 
 ---
@@ -177,7 +178,7 @@ Features are toggles: a module under `modules/` does nothing until a host sets
 │   └── home/
 │       ├── default.nix           # imports everything below
 │       ├── common/               # git (+gh), dev-tools, lazygit
-│       ├── features/             # obs vscode apps game-launchers kate
+│       ├── features/             # obs vscode apps game-launchers kate nixpkgs-dev
 │       ├── desktop.nix           # toggles for the desktop
 │       └── wsl.nix               # toggles for the laptop
 ├── scripts/                      # see scripts/README.md

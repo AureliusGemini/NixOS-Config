@@ -25,6 +25,8 @@
 
   # ---- Services (see modules/nixos/services) ----
   # my.adguard.enable = true;   # off for now; see docs/HOMELAB.md first
+  my.asf.enable = true;
+  my.fgc.enable = true;
 
   environment.systemPackages = with pkgs; [ pciutils ];
 }
